@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('qv-language-loading')</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Stock Research Agent for Market Data | QVeris</title>
+<meta name="description" content="Build an AI stock research agent that can look up tickers, prices, market movers, company data, financial news, and signals through QVeris tools faster.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://qveris.ai/guides/ai-stock-research-agent">
+
+<meta property="og:title" content="AI Stock Research Agent for Market Data | QVeris">
+<meta property="og:description" content="Build an AI stock research agent that can discover and call verified market data, ticker lookup, company data, financial news, and signal tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qveris.ai/guides/ai-stock-research-agent">
+<meta property="og:image" content="https://qveris.ai/og-platform.png">
+<meta property="og:site_name" content="QVeris">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Stock Research Agent for Market Data | QVeris">
+<meta name="twitter:description" content="Build an AI stock research agent with ticker lookup, market data, company research, financial news, and signal tools through QVeris.">
+<meta name="twitter:image" content="https://qveris.ai/og-platform.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "QVeris AI Stock Research Agent Tools",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "description": "A capability routing layer for AI stock research agents that need ticker lookup, prices, market movers, company data, financial news, and signal tools.",
+  "url": "https://qveris.ai/guides/ai-stock-research-agent",
+  "provider": {
+    "@type": "Organization",
+    "name": "QVeris AI, LLC",
+    "url": "https://qveris.ai"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free tier available"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an AI stock research agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An AI stock research agent is a workflow that uses market data, ticker lookup, company information, news, and signals to help research stocks. QVeris provides the tool discovery and execution layer so the agent can call verified data capabilities when it needs them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can QVeris power an AI stock research agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. QVeris lets AI agents discover, inspect, and call verified stock research capabilities through MCP, REST API, Python SDK, and CLI. Agents can access tickers, prices, market movers, company data, news, and related finance tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is QVeris different from a single stock data API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single stock data API gives access to one provider. QVeris acts as a capability routing network across many providers, so a stock research agent can discover the right capability, inspect cost and metadata, and call the selected tool through one interface."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can an AI stock research agent do with QVeris?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With QVeris, an AI stock research agent can look up tickers, retrieve prices, monitor movers, gather company context, fetch financial news, inspect available tools, and route calls through one unified interface."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg-deep: #06080f;
+    --bg-primary: #0a0e17;
+    --bg-secondary: #0f1420;
+    --bg-card: rgba(15, 20, 35, 0.65);
+    --bg-card-hover: rgba(18, 24, 42, 0.82);
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-card: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(56, 182, 255, 0.18);
+    --text-primary: #e8ecf2;
+    --text-secondary: #9aa4b8;
+    --text-muted: #5f6b80;
+    --accent-blue: #38b6ff;
+    --accent-cyan: #22d3ee;
+    --accent-green: #34d399;
+    --accent-blue-alt: #2f6dff;
+    --accent-cyan-soft: #63e9f7;
+    --max-width: 1160px;
+    --radius-md: 8px;
+    --transition-fast: 160ms ease;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(56, 182, 255, 0.16), transparent 36%),
+      radial-gradient(circle at 86% 18%, rgba(34, 211, 238, 0.08), transparent 24%),
+      linear-gradient(180deg, #06080f 0%, #0a0e17 48%, #06080f 100%);
+  }
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.88), transparent 78%);
+  }
+  a { color: inherit; text-decoration: none; }
+  p { color: var(--text-secondary); }
+  h1, h2, .card-title { color: var(--text-primary); line-height: 1.12; letter-spacing: 0; }
+  h1 { font-size: clamp(2.3rem, 6vw, 5rem); font-weight: 760; }
+  h2 { font-size: clamp(1.8rem, 3.8vw, 3rem); font-weight: 720; }
+  .card-title { display: block; font-size: 1.08rem; font-weight: 680; }
+  code {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-card);
+    border-radius: 6px;
+    color: var(--accent-cyan);
+    padding: 2px 6px;
+    font-size: 0.9em;
+  }
+
+  .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+  section { padding: 82px 0; position: relative; }
+  .section-header { text-align: center; margin-bottom: 46px; }
+  .section-header p { max-width: 680px; margin: 12px auto 0; font-size: 1.03rem; }
+  .section-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--accent-cyan);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(6, 8, 15, 0.78);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 760; font-size: 1.05rem; }
+  .logo-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue));
+    color: #fff;
+    font-weight: 800;
+  }
+  .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+  .nav-links a { color: var(--text-secondary); font-size: 0.88rem; font-weight: 500; }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all var(--transition-fast);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-blue) 0%, #2b8fd9 100%);
+    color: #fff;
+    box-shadow: 0 2px 14px rgba(56, 182, 255, 0.25);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 22px rgba(56, 182, 255, 0.4); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-card);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.09); border-color: var(--border-accent); }
+  .btn-large { padding: 14px 28px; font-size: 0.96rem; }
+
+  .hero { padding: 142px 0 74px; text-align: center; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 7px 16px;
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    background: rgba(56, 182, 255, 0.08);
+    color: var(--accent-cyan);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .hero-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+  }
+  .hero h1 { max-width: 860px; margin: 0 auto 20px; }
+  .highlight {
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 52%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle { max-width: 740px; margin: 0 auto 32px; font-size: 1.12rem; }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+  .hero-proof {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .proof-item {
+    min-height: 98px;
+    padding: 18px;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+  }
+  .proof-item strong { display: block; font-size: 1.45rem; color: var(--text-primary); }
+  .proof-item span { color: var(--text-secondary); font-size: 0.84rem; }
+
+  .visual-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 920px;
+    margin: 26px auto 0;
+  }
+  .visual-card {
+    min-height: 148px;
+    padding: 20px;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(circle at 80% 10%, rgba(56, 182, 255, 0.16), transparent 38%),
+      rgba(15, 20, 35, 0.72);
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+    align-items: center;
+    text-align: left;
+  }
+  .visual-card img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.24);
+  }
+  .visual-card strong { display: block; color: var(--text-primary); margin-bottom: 4px; }
+  .visual-card span { color: var(--text-secondary); font-size: 0.84rem; line-height: 1.45; }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 36px;
+    align-items: center;
+  }
+  .copy-stack { display: grid; gap: 18px; }
+  .bullets { display: grid; gap: 12px; margin-top: 12px; }
+  .bullet {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    color: var(--text-secondary);
+  }
+  .bullet span {
+    display: grid;
+    place-items: center;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--accent-green);
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+
+  .panel, .info-card, .cta-card {
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    box-shadow: 0 18px 60px rgba(0,0,0,0.22);
+  }
+  .panel { padding: 24px; }
+  .workflow {
+    display: grid;
+    gap: 12px;
+  }
+  .workflow-step {
+    padding: 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.03);
+  }
+  .workflow-step small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent-cyan);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .workflow-step p { margin-top: 6px; font-size: 0.92rem; }
+
+  .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .info-card { padding: 22px; transition: all var(--transition-fast); }
+  .info-card:hover { transform: translateY(-2px); background: var(--bg-card-hover); border-color: var(--border-accent); }
+  .info-card .card-title { margin-bottom: 10px; }
+  .info-card p { font-size: 0.93rem; }
+  .card-image {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    margin-bottom: 16px;
+    border-radius: 8px;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-card);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    font-weight: 650;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+  }
+  .comparison-table th, .comparison-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+    vertical-align: top;
+  }
+  .comparison-table th { color: var(--text-primary); background: rgba(255,255,255,0.04); font-size: 0.84rem; }
+  .comparison-table td { color: var(--text-secondary); font-size: 0.9rem; }
+  .comparison-table tr:last-child td { border-bottom: 0; }
+  .highlight-col { color: var(--text-primary) !important; background: rgba(56, 182, 255, 0.06); }
+
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  details.faq-item {
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    overflow: hidden;
+  }
+  .faq-item summary {
+    padding: 18px 22px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+  .faq-answer { padding: 0 22px 20px; color: var(--text-secondary); font-size: 0.92rem; }
+
+  .cta-card {
+    padding: 44px;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(56, 182, 255, 0.18), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.14), transparent 28%),
+      linear-gradient(135deg, rgba(56, 182, 255, 0.10), rgba(139, 92, 246, 0.07)),
+      var(--bg-card);
+  }
+  .cta-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.48fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .cta-card p { max-width: 660px; margin: 14px 0 26px; }
+  .cta-metrics {
+    display: grid;
+    gap: 12px;
+  }
+  .cta-metric {
+    padding: 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.04);
+  }
+  .cta-metric strong { display: block; color: var(--text-primary); font-size: 1.35rem; }
+  .cta-metric span { color: var(--text-secondary); font-size: 0.84rem; }
+
+  .site-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 48px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .footer-col h4 { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col a { color: var(--text-secondary); font-size: 0.88rem; }
+  .footer-col a:hover { color: var(--text-primary); }
+  .footer-bottom {
+    max-width: var(--max-width);
+    margin: 36px auto 0;
+    padding: 20px 24px 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero-proof, .visual-strip, .card-grid-3, .card-grid-2, .split, .cta-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 560px) {
+    .container, .header-inner, .footer-grid, .footer-bottom { padding-left: 18px; padding-right: 18px; }
+    .hero { padding-top: 116px; }
+    .hero-actions { flex-direction: column; }
+    .btn { width: 100%; }
+    .comparison-table { display: block; overflow-x: auto; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    .visual-card { grid-template-columns: 44px 1fr; }
+    .visual-card img { width: 44px; height: 44px; }
+    .cta-card { padding: 30px 20px; }
+  }
+
+  :root{
+    --bg-deep:#05070b;
+    --bg-primary:#070b14;
+    --bg-secondary:#0c111b;
+    --bg-card:rgba(13,18,30,.74);
+    --bg-card-hover:rgba(16,23,38,.9);
+    --border-subtle:rgba(255,255,255,.06);
+    --border-card:rgba(255,255,255,.08);
+    --border-accent:rgba(53,227,244,.18);
+    --text-primary:#eef3fb;
+    --text-secondary:rgba(255,255,255,.62);
+    --text-muted:rgba(255,255,255,.38);
+    --accent-blue:#27b8ff;
+    --accent-cyan:#35e3f4;
+    --accent-green:#34d399;
+    --accent-blue-alt:#2f6dff;
+    --accent-cyan-soft:#63e9f7;
+    --max-width:1240px;
+    --radius-md:10px;
+    --transition-fast:180ms ease;
+  }
+  body{
+    background:var(--bg-deep);
+    color:var(--text-primary);
+  }
+  body::before{
+    background:
+      radial-gradient(circle at 50% -10%, rgba(39,184,255,.18), transparent 34%),
+      radial-gradient(circle at 82% 20%, rgba(53,227,244,.08), transparent 24%),
+      linear-gradient(180deg, #05070b 0%, #0a0f18 48%, #05070b 100%);
+  }
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(5,7,11,.68);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    backdrop-filter:blur(18px) saturate(1.12);
+    -webkit-backdrop-filter:blur(18px) saturate(1.12);
+  }
+  .header-inner{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:0 24px;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .header-left{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    min-width:0;
+  }
+  .primary-nav{min-width:0}
+  
+  .logo-mark{
+    width:30px;
+    height:30px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px rgba(37,184,255,.18));
+    flex:0 0 auto;
+  }
+  .logo-icon{display:none!important}
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    list-style:none;
+    flex-wrap:wrap;
+  }
+  .nav-links a{
+    color:rgba(255,255,255,.56);
+    font-size:15px;
+    line-height:1.1;
+    font-weight:400;
+    transition:color var(--transition-fast);
+  }
+  .nav-links a:hover{
+    color:rgba(255,255,255,.96);
+  }
+  .header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:0 0 auto;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    min-height:38px;
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:13.5px;
+    font-weight:650;
+    white-space:nowrap;
+    transition:all var(--transition-fast);
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#35e3f4 0%,#27b8ff 100%);
+    color:#06131a;
+    border:1px solid rgba(53,227,244,.26);
+    box-shadow:0 10px 28px rgba(39,184,255,.20);
+  }
+  .btn-primary:hover{
+    color:#06131a;
+    transform:translateY(-1px);
+    box-shadow:0 14px 32px rgba(39,184,255,.26);
+  }
+  .btn-secondary{
+    background:rgba(255,255,255,.04);
+    color:var(--text-primary);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .btn-secondary:hover{
+    background:rgba(255,255,255,.07);
+    border-color:rgba(53,227,244,.18);
+    color:#fff;
+  }
+  .hero{
+    padding-top:156px!important;
+  }
+  .hero-badge{
+    background:rgba(53,227,244,.08);
+    border-color:rgba(53,227,244,.18);
+    color:#7be8f6;
+  }
+  .highlight{
+    background:linear-gradient(135deg,#27b8ff 0%,#35e3f4 52%,#63e9f7 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+  }
+  @media(max-width:1180px){
+    .nav-links{gap:16px}
+    .nav-links a{font-size:14px}
+  }
+  @media(max-width:959px){
+    .header-inner{
+      min-height:72px;
+      padding:0 18px;
+    }
+    .primary-nav{display:none}
+    .nav-primary-cta{
+      padding:9px 14px;
+      min-height:36px;
+      font-size:13px;
+    }
+  }
+  @media(max-width:640px){
+    .header-actions{gap:0}
+    .nav-primary-cta{display:none}
+    .hero{padding-top:132px!important}
+  }
+
+
+  :root{
+    --bg-deep:#05070b;
+    --bg-primary:#070b14;
+    --bg-secondary:#0c111b;
+    --bg-card:rgba(13,18,30,.74);
+    --bg-card-hover:rgba(16,23,38,.9);
+    --border-subtle:rgba(255,255,255,.06);
+    --border-card:rgba(255,255,255,.08);
+    --border-accent:rgba(53,227,244,.18);
+    --text-primary:#eef3fb;
+    --text-secondary:rgba(255,255,255,.62);
+    --text-muted:rgba(255,255,255,.38);
+    --accent-blue:#27b8ff;
+    --accent-cyan:#35e3f4;
+    --accent-green:#34d399;
+    --accent-blue-alt:#2f6dff;
+    --accent-cyan-soft:#63e9f7;
+    --max-width:1240px;
+    --radius-md:10px;
+    --transition-fast:180ms ease;
+  }
+  body{
+    background:var(--bg-deep);
+    color:var(--text-primary);
+  }
+  body::before{
+    background:
+      radial-gradient(circle at 50% -10%, rgba(39,184,255,.18), transparent 34%),
+      radial-gradient(circle at 82% 20%, rgba(53,227,244,.08), transparent 24%),
+      linear-gradient(180deg, #05070b 0%, #0a0f18 48%, #05070b 100%);
+  }
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(5,7,11,.68);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    backdrop-filter:blur(18px) saturate(1.12);
+    -webkit-backdrop-filter:blur(18px) saturate(1.12);
+  }
+  .header-inner{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:0 24px;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .header-left{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    min-width:0;
+  }
+  .primary-nav{min-width:0}
+  
+  .logo-mark{
+    width:30px;
+    height:30px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px rgba(37,184,255,.18));
+    flex:0 0 auto;
+  }
+  .logo-icon{display:none!important}
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    list-style:none;
+    flex-wrap:wrap;
+  }
+  .nav-links a{
+    color:rgba(255,255,255,.56);
+    font-size:15px;
+    line-height:1.1;
+    font-weight:400;
+    transition:color var(--transition-fast);
+  }
+  .nav-links a:hover{
+    color:rgba(255,255,255,.96);
+  }
+  .header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:0 0 auto;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    min-height:38px;
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:13.5px;
+    font-weight:650;
+    white-space:nowrap;
+    transition:all var(--transition-fast);
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#35e3f4 0%,#27b8ff 100%);
+    color:#06131a;
+    border:1px solid rgba(53,227,244,.26);
+    box-shadow:0 10px 28px rgba(39,184,255,.20);
+  }
+  .btn-primary:hover{
+    color:#06131a;
+    transform:translateY(-1px);
+    box-shadow:0 14px 32px rgba(39,184,255,.26);
+  }
+  .btn-secondary{
+    background:rgba(255,255,255,.04);
+    color:var(--text-primary);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .btn-secondary:hover{
+    background:rgba(255,255,255,.07);
+    border-color:rgba(53,227,244,.18);
+    color:#fff;
+  }
+  .hero{
+    padding-top:156px!important;
+  }
+  .hero-badge{
+    background:rgba(53,227,244,.08);
+    border-color:rgba(53,227,244,.18);
+    color:#7be8f6;
+  }
+  .highlight{
+    background:linear-gradient(135deg,#27b8ff 0%,#35e3f4 52%,#63e9f7 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+  }
+  @media(max-width:1180px){
+    .nav-links{gap:16px}
+    .nav-links a{font-size:14px}
+  }
+  @media(max-width:959px){
+    .header-inner{
+      min-height:72px;
+      padding:0 18px;
+    }
+    .primary-nav{display:none}
+    .nav-primary-cta{
+      padding:9px 14px;
+      min-height:36px;
+      font-size:13px;
+    }
+  }
+  @media(max-width:640px){
+    .header-actions{gap:0}
+    .nav-primary-cta{display:none}
+    .hero{padding-top:132px!important}
+  }
+  
+  
+  .nav-left{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    min-width:0;
+  }
+  
+  .brand-mark{
+    width:30px;
+    height:30px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px rgba(37,184,255,.18));
+    flex:0 0 auto;
+  }
+  
+  
+  .nav-link,
+  
+  .nav-link:hover,
+  .nav-r>a:hover{
+    color:rgba(255,255,255,.96)!important;
+    text-decoration:none!important;
+  }
+  
+  
+  
+  
+  
+  
+  @media(max-width:959px){
+    
+    
+  }
+  @media(max-width:640px){
+    
+    
+  }
+
+</style>
+<link rel="alternate" hreflang="en" href="https://qveris.ai/guides/ai-stock-research-agent/?lang=en"><link rel="alternate" hreflang="zh-CN" href="https://qveris.ai/guides/ai-stock-research-agent/?lang=zh"><link rel="alternate" hreflang="x-default" href="https://qveris.ai/guides/ai-stock-research-agent/">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="qv-global-nav-style">
+  :root{
+    --bg-deep:#05070b;
+    --bg-primary:#070b14;
+    --bg-secondary:#0c111b;
+    --bg-card:rgba(11,17,28,.72);
+    --bg-card-hover:rgba(15,22,36,.88);
+    --border-subtle:rgba(255,255,255,.06);
+    --border-card:rgba(255,255,255,.08);
+    --border-accent:rgba(53,227,244,.18);
+    --text-primary:#eef3fb;
+    --text-secondary:rgba(238,243,251,.70);
+    --text-muted:rgba(238,243,251,.44);
+    --accent-blue:#2bc3ff;
+    --accent-cyan:#63e9f7;
+    --accent-green:#34d399;
+    --accent-amber:#f4c15d;
+    --max-width:1240px;
+    --radius-md:10px;
+    --transition-fast:180ms ease;
+  }
+  html.qv-language-loading body{visibility:hidden}
+  body{
+    background:var(--bg-deep)!important;
+    color:var(--text-primary)!important;
+  }
+  main{
+    position:relative;
+    z-index:1;
+    padding-top:28px;
+  }
+  body > .wrap,
+  body > .container,
+  body > .content,
+  body > .page,
+  body > .page-wrap,
+  body > article{
+    margin-top:98px!important;
+  }
+  body::before{
+    background:
+      radial-gradient(circle at 50% -10%, rgba(39,184,255,.18), transparent 34%),
+      radial-gradient(circle at 82% 20%, rgba(53,227,244,.08), transparent 24%),
+      linear-gradient(180deg, #05070b 0%, #0a0f18 48%, #05070b 100%)!important;
+  }
+  .qv-global-header{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:300;
+    background:rgba(5,7,11,.58);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    backdrop-filter:blur(22px) saturate(1.08);
+    -webkit-backdrop-filter:blur(22px) saturate(1.08);
+    box-shadow:inset 0 -1px 0 rgba(255,255,255,.04);
+  }
+  .qv-global-header-inner{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 24px;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .qv-global-header-left{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    min-width:0;
+  }
+  .qv-global-logo{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:var(--text-primary)!important;
+    font-size:13px;
+    font-weight:680;
+    letter-spacing:-0.03em;
+    white-space:nowrap;
+    text-decoration:none!important;
+  }
+  .qv-global-logo-mark{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+    flex:0 0 auto;
+    filter:drop-shadow(0 0 12px rgba(37,184,255,.18));
+  }
+  .qv-global-nav{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .qv-global-nav a{
+    color:rgba(238,243,251,.62)!important;
+    font-size:14px;
+    line-height:1.1;
+    font-weight:480;
+    text-decoration:none!important;
+    transition:color var(--transition-fast), opacity var(--transition-fast);
+    opacity:.96;
+  }
+  .qv-global-nav a:hover{
+    color:rgba(255,255,255,.96)!important;
+  }
+  .qv-global-nav a.qv-nav-caret::after{
+    content:none;
+  }
+  .qv-global-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:0 0 auto;
+  }
+  .qv-inline-language{
+    display:inline-flex;
+    align-items:center;
+    min-height:46px;
+    padding:0;
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:16px;
+    background:linear-gradient(180deg,rgba(18,24,36,.88) 0%,rgba(10,15,24,.94) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+  }
+  .qv-inline-language button{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:0;
+    min-height:46px;
+    padding:0 14px;
+    border-radius:16px;
+    color:#ffffff;
+    background:transparent;
+    font:600 14px/1.1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .18s ease;
+  }
+  .qv-inline-language button:hover{
+    color:rgba(255,255,255,.88);
+  }
+  .qv-lang-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:16px;
+    height:16px;
+    color:rgba(255,255,255,.72);
+    flex:0 0 auto;
+  }
+  .qv-lang-icon svg{
+    width:16px;
+    height:16px;
+    display:block;
+  }
+  .qv-lang-label{
+    min-width:24px;
+    text-align:left;
+  }
+  .qv-global-cta{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:46px;
+    padding:0 22px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#6beefa 0%,#34d0ff 52%,#2f6dff 100%);
+    color:#ffffff!important;
+    border:1px solid rgba(107,238,250,.28);
+    box-shadow:0 14px 30px rgba(43,195,255,.22);
+    font-size:14px;
+    font-weight:650;
+    text-decoration:none!important;
+    transition:all var(--transition-fast);
+    text-shadow:0 1px 0 rgba(0,0,0,.08);
+  }
+  .qv-global-cta:hover{
+    color:#ffffff!important;
+    transform:translateY(-1px);
+    box-shadow:0 20px 44px rgba(43,195,255,.3);
+    filter:saturate(1.02);
+  }
+  .hero{padding-top:156px!important}
+  .wrap,
+  .container{
+    position:relative;
+    z-index:1;
+  }
+  .breadcrumb{
+    color:var(--text-muted)!important;
+    font-size:13px!important;
+    letter-spacing:0!important;
+    margin-bottom:16px!important;
+  }
+  .crumb{
+    color:var(--text-muted)!important;
+    font-size:13px!important;
+    letter-spacing:0!important;
+    margin-bottom:16px!important;
+  }
+  .breadcrumb a{
+    color:#86b8ff!important;
+    text-decoration:none!important;
+  }
+  .crumb a{
+    color:#86b8ff!important;
+    text-decoration:none!important;
+  }
+  .breadcrumb a:hover{
+    color:#d9e8ff!important;
+  }
+  .crumb a:hover{
+    color:#d9e8ff!important;
+  }
+  .byline,
+  .meta,
+  .meta-row,
+  .article-meta{
+    color:var(--text-muted)!important;
+    font-size:13px!important;
+  }
+  .lede,
+  .hero-copy,
+  .intro,
+  .article-intro{
+    color:rgba(238,243,251,.78)!important;
+    font-size:1.04rem!important;
+    line-height:1.78!important;
+  }
+  .wrap h1,
+  article h1{
+    color:var(--text-primary)!important;
+    letter-spacing:0!important;
+    line-height:1.08!important;
+  }
+  .wrap h2,
+  article h2{
+    color:var(--text-primary)!important;
+    letter-spacing:0!important;
+    border-bottom-color:rgba(255,255,255,.08)!important;
+  }
+  .wrap h3,
+  article h3{
+    color:#f4f7fd!important;
+    letter-spacing:0!important;
+  }
+  .hero-badge{
+    background:rgba(53,227,244,.08)!important;
+    border-color:rgba(53,227,244,.18)!important;
+    color:#7be8f6!important;
+  }
+  .toc,
+  .summary,
+  .box,
+  .card,
+  .note,
+  .cta,
+  .proof-item,
+  .visual-card,
+  .flow-card,
+  .protocol-card,
+  .runtime,
+  .metric,
+  .comparison-card,
+  .scenario-box,
+  .benchmark-box,
+  details.faq-item,
+  .cta-card{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-card)!important;
+    border-radius:10px!important;
+    color:var(--text-primary)!important;
+    box-shadow:none!important;
+  }
+  .toc{
+    padding:24px 28px!important;
+  }
+  .toc h2,
+  .toc strong,
+  .toc-label{
+    color:rgba(238,243,251,.72)!important;
+    text-transform:uppercase!important;
+    letter-spacing:.06em!important;
+    font-size:12px!important;
+  }
+  .label,
+  .summary-title,
+  .toc-title,
+  .step-label{
+    color:rgba(238,243,251,.72)!important;
+    text-transform:uppercase!important;
+    letter-spacing:.08em!important;
+    font-size:12px!important;
+    font-weight:700!important;
+  }
+  .snippet,
+  .callout,
+  .platform-card,
+  .decision-table,
+  .pros,
+  .cons,
+  details.faq,
+  details.faq-item{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-card)!important;
+    color:var(--text-primary)!important;
+    border-radius:10px!important;
+  }
+  .snippet{
+    border-left:3px solid rgba(52,211,153,.9)!important;
+  }
+  .callout--info{
+    background:rgba(43,195,255,.08)!important;
+    border-color:rgba(43,195,255,.18)!important;
+  }
+  .callout--warn{
+    background:rgba(242,198,109,.08)!important;
+    border-color:rgba(242,198,109,.18)!important;
+  }
+  .cta-block{
+    background:linear-gradient(180deg,rgba(12,18,31,.9) 0%,rgba(10,15,24,.96) 100%)!important;
+    border:1px solid rgba(99,233,247,.12)!important;
+    border-radius:12px!important;
+    box-shadow:none!important;
+  }
+  .cta-block p{
+    color:var(--text-secondary)!important;
+  }
+  .platform-card .num{
+    background:linear-gradient(135deg,#63e9f7 0%,#2bc3ff 100%)!important;
+    color:#06131a!important;
+  }
+  .step{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-card)!important;
+    border-radius:12px!important;
+    padding:22px 24px!important;
+    margin:18px 0!important;
+    box-shadow:none!important;
+  }
+  .step > :last-child{
+    margin-bottom:0!important;
+  }
+  .step-no{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:74px!important;
+    min-height:30px!important;
+    margin:0 0 12px!important;
+    padding:6px 12px!important;
+    border-radius:999px!important;
+    background:linear-gradient(135deg,#63e9f7 0%,#2bc3ff 100%)!important;
+    color:#06131a!important;
+    font-size:12px!important;
+    font-weight:700!important;
+    letter-spacing:.02em!important;
+    box-shadow:0 10px 22px rgba(43,195,255,.14)!important;
+  }
+  .btn,
+  .button,
+  .cta-btn,
+  .nav-cta,
+  button.btn,
+  a.btn{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:52px!important;
+    padding:0 26px!important;
+    border-radius:999px!important;
+    transition:all var(--transition-fast)!important;
+  }
+  .btn-primary,
+  .btn:not(.alt),
+  .button-primary,
+  .button:not(.secondary):not(.alt),
+  .cta-btn,
+  .nav-cta,
+  a.btn-primary{
+    background:linear-gradient(135deg,#6beefa 0%,#34d0ff 52%,#2f6dff 100%)!important;
+    color:#ffffff!important;
+    border:1px solid rgba(99,233,247,.24)!important;
+    box-shadow:0 16px 36px rgba(43,195,255,.2)!important;
+    text-shadow:0 1px 0 rgba(0,0,0,.08)!important;
+  }
+  .btn-primary:hover,
+  .btn:not(.alt):hover,
+  .button-primary:hover,
+  .button:not(.secondary):not(.alt):hover,
+  .cta-btn:hover,
+  .nav-cta:hover,
+  a.btn-primary:hover{
+    transform:translateY(-1px);
+    box-shadow:0 18px 38px rgba(43,195,255,.26)!important;
+  }
+  .btn-secondary,
+  .button-secondary,
+  a.btn-secondary{
+    background:linear-gradient(180deg,rgba(18,24,36,.92) 0%,rgba(11,16,27,.96) 100%)!important;
+    color:rgba(238,243,251,.92)!important;
+    border:1px solid rgba(255,255,255,.10)!important;
+  }
+  .btn.alt,
+  .button.secondary,
+  .button.alt,
+  a.btn.alt{
+    background:linear-gradient(180deg,rgba(18,24,36,.92) 0%,rgba(11,16,27,.96) 100%)!important;
+    color:rgba(238,243,251,.92)!important;
+    border:1px solid rgba(255,255,255,.10)!important;
+    box-shadow:none!important;
+  }
+  .actions,
+  .buttons,
+  .cta-actions{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:12px!important;
+    align-items:center!important;
+    margin-top:18px!important;
+  }
+  .badge,
+  .pill,
+  .tag,
+  .eyebrow{
+    border-color:rgba(99,233,247,.18)!important;
+  }
+  .toc a,
+  .summary a,
+  .card a,
+  .box a,
+  .fl a,
+  .article a,
+  main a{
+    color:#8fb4ff!important;
+  }
+  .toc a:hover,
+  .summary a:hover,
+  .card a:hover,
+  .box a:hover,
+  .fl a:hover,
+  .article a:hover,
+  main a:hover{
+    color:#d9e8ff!important;
+  }
+  pre,
+  .code-block,
+  .terminal{
+    position:relative!important;
+    background:rgba(7,11,20,.96)!important;
+    border:1px solid rgba(80,112,170,.35)!important;
+    border-radius:18px!important;
+    color:#d8e6ff!important;
+    padding-top:58px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03)!important;
+  }
+  pre::before,
+  .code-block::before,
+  .terminal::before{
+    content:"";
+    position:absolute;
+    top:18px;
+    left:22px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#ff6b5f;
+    box-shadow:24px 0 0 #f4c15d, 48px 0 0 #7adf8d;
+  }
+  pre::after,
+  .code-block::after,
+  .terminal::after{
+    content:"terminal - qveris";
+    position:absolute;
+    top:14px;
+    left:50%;
+    transform:translateX(-50%);
+    color:rgba(238,243,251,.54);
+    font:600 12px/1.2 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  pre code,
+  .code-block code,
+  .terminal code{
+    background:transparent!important;
+    border:0!important;
+    color:inherit!important;
+  }
+  code{
+    background:rgba(255,255,255,.05)!important;
+    border:1px solid rgba(255,255,255,.08)!important;
+    color:#90dcff!important;
+  }
+  table,
+  .compare-table{
+    background:rgba(11,16,27,.92)!important;
+    border-color:var(--border-card)!important;
+  }
+  th,
+  .compare-table thead th{
+    background:rgba(18,24,39,.94)!important;
+    color:var(--text-primary)!important;
+    border-color:var(--border-card)!important;
+  }
+  td,
+  .compare-table tbody td{
+    color:var(--text-secondary)!important;
+    border-color:rgba(255,255,255,.05)!important;
+  }
+  .hero img,
+  .product-visual,
+  .product-visual img,
+  .article-body img,
+  .hero-img,
+  .body-img,
+  .article-image img{
+    border-color:var(--border-card)!important;
+    border-radius:10px!important;
+    background:rgba(10,15,24,.9)!important;
+  }
+  footer,
+  .site-footer{
+    background:#06090f!important;
+    border-top:1px solid rgba(255,255,255,.06)!important;
+  }
+  .foot,
+  .footer-grid{
+    max-width:1240px!important;
+    margin:0 auto!important;
+    display:grid!important;
+    grid-template-columns:minmax(220px,1.4fr) repeat(3,minmax(150px,1fr))!important;
+    gap:28px!important;
+  }
+  .ft,
+  .footer-title{
+    color:var(--text-primary)!important;
+    font-size:13px!important;
+    font-weight:700!important;
+    letter-spacing:.02em!important;
+    margin-bottom:12px!important;
+  }
+  .fl,
+  .footer-links{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:8px!important;
+  }
+  .copy,
+  .footer-copy,
+  .footer-blurb{
+    max-width:360px!important;
+    color:var(--text-secondary)!important;
+    font-size:14px!important;
+    line-height:1.7!important;
+  }
+  p,
+  li,
+  .hero-subtitle,
+  .hero-copy,
+  .caption,
+  .copy,
+  .faq-answer{
+    color:inherit!important;
+  }
+  .highlight{
+    background:linear-gradient(135deg,#27b8ff 0%,#35e3f4 78%,#f4c15d 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+  }
+  .qv-global-footer{
+    background:#05070b!important;
+    border-top:1px solid rgba(255,255,255,.06)!important;
+    margin-top:96px!important;
+  }
+  .qv-global-footer-inner{
+    max-width:1660px!important;
+    margin:0 auto!important;
+    padding:64px 32px 22px!important;
+  }
+  .qv-footer-top{
+    display:grid!important;
+    grid-template-columns:minmax(320px,1.2fr) minmax(760px,2fr)!important;
+    gap:64px!important;
+    align-items:start!important;
+  }
+  .qv-footer-brand{
+    max-width:340px!important;
+  }
+  .qv-footer-logo{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:11px!important;
+    margin-bottom:20px!important;
+    color:#ffffff!important;
+    text-decoration:none!important;
+    font-size:17px!important;
+    font-weight:700!important;
+  }
+  .qv-footer-logo-mark{
+    width:34px!important;
+    height:34px!important;
+    object-fit:contain!important;
+  }
+  .qv-footer-title{
+    color:rgba(255,255,255,.86)!important;
+    font-size:16px!important;
+    line-height:1.5!important;
+    margin:0 0 6px!important;
+  }
+  .qv-footer-subtitle{
+    color:rgba(255,255,255,.60)!important;
+    font-size:15px!important;
+    line-height:1.55!important;
+    margin:0 0 22px!important;
+  }
+  .qv-footer-cta-row{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:12px!important;
+    align-items:center!important;
+  }
+  .qv-footer-primary,
+  .qv-footer-secondary{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:48px!important;
+    padding:0 24px!important;
+    border-radius:999px!important;
+    font-size:14px!important;
+    font-weight:650!important;
+    text-decoration:none!important;
+    transition:all var(--transition-fast)!important;
+  }
+  .qv-footer-primary{
+    background:linear-gradient(135deg,#6beefa 0%,#34d0ff 52%,#2f6dff 100%)!important;
+    color:#ffffff!important;
+    border:1px solid rgba(107,238,250,.28)!important;
+    box-shadow:0 14px 28px rgba(43,195,255,.18)!important;
+  }
+  .qv-footer-secondary{
+    background:linear-gradient(180deg,rgba(18,24,36,.92) 0%,rgba(11,16,27,.96) 100%)!important;
+    color:rgba(245,248,255,.95)!important;
+    border:1px solid rgba(255,255,255,.10)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;
+  }
+  .qv-footer-links-grid{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(110px,1fr))!important;
+    gap:24px!important;
+  }
+  .qv-footer-col{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:12px!important;
+    min-width:0!important;
+  }
+  .qv-footer-col h3,
+  .qv-footer-col .qv-footer-spacer{
+    color:#ffffff!important;
+    font-size:13px!important;
+    line-height:1.2!important;
+    letter-spacing:.06em!important;
+    font-weight:700!important;
+    margin:0 0 8px!important;
+    min-height:16px!important;
+  }
+  .qv-footer-col a{
+    color:rgba(255,255,255,.54)!important;
+    text-decoration:none!important;
+    font-size:14px!important;
+    line-height:1.3!important;
+  }
+  .qv-footer-col a:hover{
+    color:#ffffff!important;
+  }
+  .qv-footer-bottom{
+    display:flex!important;
+    justify-content:space-between!important;
+    gap:18px!important;
+    align-items:center!important;
+    margin-top:56px!important;
+    padding-top:18px!important;
+    border-top:1px solid rgba(255,255,255,.06)!important;
+  }
+  .qv-footer-bottom-left,
+  .qv-footer-bottom-right{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:22px!important;
+    align-items:center!important;
+  }
+  .qv-footer-bottom-left span,
+  .qv-footer-bottom-left a,
+  .qv-footer-bottom-right a{
+    color:rgba(255,255,255,.46)!important;
+    font-size:13px!important;
+    text-decoration:none!important;
+  }
+  .qv-footer-bottom-left a:hover,
+  .qv-footer-bottom-right a:hover{
+    color:#ffffff!important;
+  }
+  @media(max-width:1440px){
+    .qv-footer-top{
+      grid-template-columns:1fr!important;
+      gap:52px!important;
+    }
+    .qv-footer-brand{
+      max-width:520px!important;
+    }
+  }
+  @media(max-width:1180px){
+    .qv-global-nav{gap:16px}
+    .qv-global-nav a{font-size:14px}
+    .qv-footer-links-grid{
+      grid-template-columns:repeat(3,minmax(160px,1fr))!important;
+      gap:26px!important;
+    }
+  }
+  @media(max-width:959px){
+    .qv-global-header-inner{
+      min-height:72px;
+      padding:0 18px;
+    }
+    .qv-global-nav{display:none}
+  }
+  @media(max-width:700px){
+    .qv-footer-links-grid{
+      grid-template-columns:repeat(2,minmax(140px,1fr))!important;
+    }
+  }
+  @media(max-width:640px){
+    .qv-global-cta{display:none}
+    .hero{padding-top:132px!important}
+    main{padding-top:18px}
+    .qv-inline-language{
+      min-height:42px!important;
+    }
+    .qv-inline-language button{
+      font-size:13px!important;
+      min-height:42px!important;
+      padding:0 12px!important;
+    }
+    .qv-global-footer-inner{
+      padding:60px 20px 24px!important;
+    }
+    .qv-footer-links-grid{
+      grid-template-columns:1fr!important;
+      gap:22px!important;
+    }
+    .qv-footer-bottom{
+      flex-direction:column!important;
+      align-items:flex-start!important;
+    }
+  }
+</style>
+
+</head>
+<body><div class="qv-global-shell">
+  <header class="qv-global-header" role="banner">
+    <div class="qv-global-header-inner">
+      <div class="qv-global-header-left">
+        <a href="https://qveris.ai/" class="qv-global-logo" aria-label="QVeris Home">
+          <img class="qv-global-logo-mark" src="../logo-color.avif" alt="" />
+          <span>QVeris</span>
+        </a>
+        <nav class="qv-global-nav" aria-label="Main navigation">
+          <a href="https://qveris.ai/search" class="qv-nav-caret"><span data-qv-i18n-en="Explore" data-qv-i18n-zh="探索">Explore</span></a>
+          <a href="https://qveris.ai/qverisbot" class="qv-nav-caret"><span data-qv-i18n-en="Use" data-qv-i18n-zh="使用">Use</span></a>
+          <a href="https://qveris.ai/docs" class="qv-nav-caret"><span data-qv-i18n-en="Developers" data-qv-i18n-zh="开发者">Developers</span></a>
+          <a href="https://qveris.ai/ecosystem" class="qv-nav-caret"><span data-qv-i18n-en="Ecosystem" data-qv-i18n-zh="生态">Ecosystem</span></a>
+          <a href="https://qveris.ai/pricing"><span data-qv-i18n-en="Pricing" data-qv-i18n-zh="价格">Pricing</span></a>
+          <a href="https://qveris.ai/docs"><span data-qv-i18n-en="Docs" data-qv-i18n-zh="文档">Docs</span></a>
+          <a href="https://qveris.ai/guides/"><span data-qv-i18n-en="Guides" data-qv-i18n-zh="指南">Guides</span></a>
+        </nav>
+      </div>
+      <div class="qv-global-actions">
+        <div class="qv-inline-language qv-global-lang switch" role="navigation" aria-label="Language">
+          <button type="button" class="lang qv-lang-toggle" aria-label="Switch language">
+            <span class="qv-lang-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a14 14 0 0 1 0 18"></path>
+                <path d="M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+            </span>
+            <span class="qv-lang-label">EN</span>
+          </button>
+        </div>
+        <a href="https://qveris.ai/" class="qv-global-cta"><span data-qv-i18n-en="Get Started" data-qv-i18n-zh="开始使用">Get Started</span></a>
+      </div>
+    </div>
+  </header>
+</div>
+<div class="grid-bg"></div>
+
+
+<main>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> AI stock research agent tools for production workflows</div>
+      <h1 id="hero-heading">AI Stock Research Agent for <span class="highlight">Market Data</span></h1>
+      <p class="hero-subtitle">
+        Build a stock research agent that can look up tickers, retrieve prices, monitor market movers, collect company context, read financial news, and call verified data tools through QVeris.
+      </p>
+      <div class="hero-actions">
+        <a href="https://qveris.ai/" class="btn btn-primary btn-large">Start Free</a>
+        <a href="https://qveris.ai/playground" class="btn btn-secondary btn-large">Try the Playground</a>
+      </div>
+      <div class="hero-proof" aria-label="QVeris AI stock research highlights">
+        <div class="proof-item">
+          <strong>10,000+</strong>
+          <span>verified capabilities</span>
+        </div>
+        <div class="proof-item">
+          <strong>50+</strong>
+          <span>tool and data providers</span>
+        </div>
+        <div class="proof-item">
+          <strong>MCP</strong>
+          <span>server, REST API, SDK, CLI</span>
+        </div>
+        <div class="proof-item">
+          <strong>Free</strong>
+          <span>discovery and inspection</span>
+        </div>
+      </div>
+      <div class="visual-strip" aria-label="AI stock research agent visuals">
+        <div class="visual-card">
+          <img src="image/cat-data.png" alt="Market data capability icon">
+          <div>
+            <strong>Stock data tools</strong>
+            <span>Tickers, prices, historical data, movers, and market snapshots.</span>
+          </div>
+        </div>
+        <div class="visual-card">
+          <img src="image/cat-mcp.png" alt="MCP server connection icon">
+          <div>
+            <strong>Agent-ready access</strong>
+            <span>MCP, REST API, Python SDK, and CLI for stock research workflows.</span>
+          </div>
+        </div>
+        <div class="visual-card">
+          <img src="image/cat-infrastructure.png" alt="Agent tool infrastructure icon">
+          <div>
+            <strong>Research workflows</strong>
+            <span>Discovery, routing, monitoring, and traceable research data calls.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" aria-labelledby="problem-heading">
+    <div class="container split">
+      <div class="copy-stack">
+        <span class="section-label">The Search Intent</span>
+        <h2 id="problem-heading">Most stock research agents break when data gets messy</h2>
+        <p>
+          A useful AI stock research agent needs more than one quote endpoint. It may need ticker lookup, price history, market movers, company data, financial news, macro context, and signal tools in the same workflow.
+        </p>
+        <p>
+          QVeris turns that problem into capability discovery. Your agent asks for the stock research capability it needs, inspects available providers, then calls the selected tool through one MCP server or unified API.
+        </p>
+      </div>
+      <div class="panel">
+        <div class="bullets">
+          <div class="bullet"><span>1</span><p>Replace scattered stock data API integrations with one agent-native routing layer.</p></div>
+          <div class="bullet"><span>2</span><p>Let agents discover research tools at runtime instead of loading every schema into context.</p></div>
+          <div class="bullet"><span>3</span><p>Use provider metadata, cost, latency, and reliability before execution.</p></div>
+          <div class="bullet"><span>4</span><p>Keep auditability for every ticker lookup, price check, mover scan, and news call.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" aria-labelledby="workflow-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">How It Works</span>
+        <h2 id="workflow-heading">Discover, inspect, and call stock research tools</h2>
+        <p>
+          QVeris combines MCP server access with a capability routing network, so your AI stock research agent can find the right data source without a custom integration for every provider.
+        </p>
+      </div>
+      <div class="card-grid-3">
+        <article class="info-card">
+          <strong class="card-title">Discover</strong>
+          <p>Search for a capability such as <code>ticker lookup</code>, <code>stock price history</code>, or <code>market movers today</code>. Discovery is free.</p>
+          <div class="tag-row">
+            <span class="tag">AI stock research agent</span>
+            <span class="tag">capability discovery</span>
+          </div>
+        </article>
+        <article class="info-card">
+          <strong class="card-title">Inspect</strong>
+          <p>Review provider metadata, expected input, output shape, cost, latency, and success signals before your agent makes the call.</p>
+          <div class="tag-row">
+            <span class="tag">tool calling platform</span>
+            <span class="tag">stock data APIs</span>
+          </div>
+        </article>
+        <article class="info-card">
+          <strong class="card-title">Call</strong>
+          <p>Execute the chosen stock research capability from MCP, REST, Python SDK, or CLI with structured results your agent can reason over.</p>
+          <div class="tag-row">
+            <span class="tag">MCP server</span>
+            <span class="tag">AI agents</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stock-capabilities" aria-labelledby="capabilities-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Stock Research Capabilities</span>
+        <h2 id="capabilities-heading">One tool layer for stock research workflows</h2>
+        <p>
+          Build an AI stock research agent that can move from ticker lookup to price checks, company context, movers, and news without switching integration stacks.
+        </p>
+      </div>
+      <div class="card-grid-3">
+        <article class="info-card">
+          <img class="card-image" src="image/cat-data.png" alt="Market data icon">
+          <strong class="card-title">Ticker and price data</strong>
+          <p>Ticker lookup, stock prices, historical bars, exchange data, company profiles, and price snapshots.</p>
+          <div class="tag-row">
+            <span class="tag">market data MCP server</span>
+            <span class="tag">stock market MCP server</span>
+          </div>
+        </article>
+        <article class="info-card">
+          <img class="card-image" src="image/cat-search.png" alt="Market movers and signals icon">
+          <strong class="card-title">Movers and company context</strong>
+          <p>Market movers, sector movement, company data, macro indicators, trending tickers, and event-driven research inputs.</p>
+          <div class="tag-row">
+            <span class="tag">market movers API</span>
+            <span class="tag">company data API</span>
+          </div>
+        </article>
+        <article class="info-card">
+          <img class="card-image" src="image/cat-mcp.png" alt="MCP news and crypto tools icon">
+          <strong class="card-title">News and signals</strong>
+          <p>Financial news, sentiment signals, macro context, analyst inputs, and live updates for stock research agents.</p>
+          <div class="tag-row">
+            <span class="tag">financial news API</span>
+            <span class="tag">stock signals</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="use-cases" aria-labelledby="use-cases-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Use Cases</span>
+        <h2 id="use-cases-heading">What AI stock research agents can build with QVeris</h2>
+      </div>
+      <div class="card-grid-2">
+        <article class="info-card">
+          <strong class="card-title">Ticker research workflow</strong>
+          <p>Look up a company, retrieve prices, review recent movement, collect news context, and return a structured research summary.</p>
+        </article>
+        <article class="info-card">
+          <strong class="card-title">Stock comparison agent</strong>
+          <p>Let an agent compare tickers, retrieve historical data, monitor market movers, and explain price changes with supporting data.</p>
+        </article>
+        <article class="info-card">
+          <strong class="card-title">Market mover monitor</strong>
+          <p>Track unusual movement, sector changes, volatility, and breaking financial news through discoverable data capabilities.</p>
+        </article>
+        <article class="info-card">
+          <strong class="card-title">Research assistant for analysts</strong>
+          <p>Give analysts an agent that can gather market snapshots, price action, company context, and macro inputs before a review.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" aria-labelledby="compare-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Comparison</span>
+        <h2 id="compare-heading">QVeris vs direct stock data API integrations</h2>
+        <p>
+          A single stock data API can be useful for one endpoint. QVeris is built for AI stock research agents that need to discover and call many data capabilities over time.
+        </p>
+      </div>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Need</th>
+            <th>QVeris stock research tool layer</th>
+            <th>Single stock data API</th>
+            <th>Custom MCP server</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tool discovery</td>
+            <td class="highlight-col">Dynamic capability discovery before execution</td>
+            <td>Usually endpoint documentation only</td>
+            <td>Must be designed and maintained internally</td>
+          </tr>
+          <tr>
+            <td>Provider coverage</td>
+            <td class="highlight-col">Multiple providers and categories through one routing layer</td>
+            <td>Limited to that provider's dataset</td>
+            <td>Limited to what your team builds</td>
+          </tr>
+          <tr>
+            <td>Agent integration</td>
+            <td class="highlight-col">Native MCP server plus REST API, Python SDK, and CLI</td>
+            <td>Requires custom adapter code</td>
+            <td>Works after ongoing server maintenance</td>
+          </tr>
+          <tr>
+            <td>Stock research workflows</td>
+            <td class="highlight-col">Tickers, prices, movers, news, company data, macro, and more</td>
+            <td>Strong in one or two data categories</td>
+            <td>Depends on internal roadmap</td>
+          </tr>
+          <tr>
+            <td>Operations</td>
+            <td class="highlight-col">Centralized cost, usage, inspection, and audit trail</td>
+            <td>Separate billing and logs per provider API</td>
+            <td>Your team owns observability and fallback logic</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">FAQ</span>
+        <h2 id="faq-heading">AI stock research agent questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What is an AI stock research agent?</summary>
+          <div class="faq-answer">
+            An AI stock research agent is an agent workflow that uses market data, ticker lookup, company information, news, and signals to research stocks and produce structured answers.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can QVeris power an AI stock research agent?</summary>
+          <div class="faq-answer">
+            Yes. QVeris gives stock research agents access to discoverable tools through MCP, REST API, Python SDK, and CLI, including ticker lookup, prices, market movers, company context, and news.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Is QVeris an alternative to building stock data integrations?</summary>
+          <div class="faq-answer">
+            Yes. Instead of creating and maintaining separate adapters for each stock data provider, QVeris gives agents one discovery and execution layer across many verified capabilities.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What tools does a stock research agent need?</summary>
+          <div class="faq-answer">
+            A useful stock research agent usually needs ticker lookup, price history, market movers, company profiles, financial news, macro context, and a way to inspect tool cost and reliability before execution.
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Does QVeris replace a stock market data API?</summary>
+          <div class="faq-answer">
+            QVeris is not just a replacement for one provider. It is a capability routing layer that helps agents access stock research capabilities across providers through one interface, reducing the need to hardcode every API integration.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-inner">
+          <div>
+            <span class="section-label">Start Building</span>
+            <h2 id="cta-heading">Give your stock research agent live tools</h2>
+            <p>
+              Start with one agent-ready entry point for ticker lookup, stock prices, market movers, company context, financial news, and provider-backed APIs.
+            </p>
+            <div class="hero-actions">
+              <a href="https://qveris.ai/" class="btn btn-primary btn-large">Start Free</a>
+              <a href="https://qveris.ai/guides/platform/" class="btn btn-secondary btn-large">Explore Platform</a>
+            </div>
+          </div>
+          <div class="cta-metrics" aria-label="QVeris platform metrics">
+            <div class="cta-metric">
+              <strong>10,000+</strong>
+              <span>verified tools and live data capabilities</span>
+            </div>
+            <div class="cta-metric">
+              <strong>1 API</strong>
+              <span>MCP server, REST API, Python SDK, and CLI</span>
+            </div>
+            <div class="cta-metric">
+              <strong>Free</strong>
+              <span>tool discovery and inspection before every call</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<script id="qveris-inline-language-script">
+(() => {
+  const content = {"dictionary": {"AI Stock Research Agent for Market Data | QVeris": "面向市场数据的AI股票研究代理 | QVeris", "Build an AI stock research agent that can look up tickers, prices, market movers, company data, financial news, and signals through QVeris tools faster.": "构建一个AI股票研究代理，通过QVeris工具更快地查找股票代码、价格、市场热点、公司数据、财经新闻和信号。", "QVeris Home": "QVeris 首页", "Main navigation": "主导航", "How It Works": "工作原理", "Capabilities": "功能", "Compare": "对比", "FAQ": "常见问题", "Platform": "平台", "Pricing": "定价", "Get Started": "开始使用", "AI stock research agent tools for production workflows": "用于生产工作流的AI股票研究代理工具", "AI Stock Research Agent for": "AI股票研究代理（面向）", "Market Data": "市场数据", "Build a stock research agent that can look up tickers, retrieve prices, monitor market movers, collect company context, read financial news, and call verified data tools through QVeris.": "构建一个股票研究代理，通过QVeris查找股票代码、获取价格、监控市场热点、收集公司背景、阅读财经新闻，并调用经验证的数据工具。", "Start Free": "免费开始", "Try the Playground": "试用Playground", "QVeris AI stock research highlights": "QVeris AI股票研究亮点", "verified capabilities": "已验证的能力", "tool and data providers": "工具和数据提供商", "server, REST API, SDK, CLI": "服务器、REST API、SDK、CLI", "Free": "免费", "discovery and inspection": "发现与检查", "AI stock research agent visuals": "AI股票研究代理视觉展示", "Market data capability icon": "市场数据能力图标", "Stock data tools": "股票数据工具", "Tickers, prices, historical data, movers, and market snapshots.": "股票代码、价格、历史数据、热点及市场快照。", "MCP server connection icon": "MCP服务器连接图标", "Agent-ready access": "代理就绪接入", "MCP, REST API, Python SDK, and CLI for stock research workflows.": "用于股票研究工作流的MCP、REST API、Python SDK和CLI。", "Agent tool infrastructure icon": "代理工具基础设施图标", "Research workflows": "研究工作流", "Discovery, routing, monitoring, and traceable research data calls.": "发现、路由、监控及可追溯的研究数据调用。", "The Search Intent": "搜索意图", "Most stock research agents break when data gets messy": "大多数股票研究代理在数据混乱时失效", "A useful AI stock research agent needs more than one quote endpoint. It may need ticker lookup, price history, market movers, company data, financial news, macro context, and signal tools in the same workflow.": "一个有用的AI股票研究代理不仅需要一个报价端点。它可能需要在同一工作流中查找股票代码、历史价格、市场热点、公司数据、财经新闻、宏观背景和信号工具。", "QVeris turns that problem into capability discovery. Your agent asks for the stock research capability it needs, inspects available providers, then calls the selected tool through one MCP server or unified API.": "QVeris将该问题转化为能力发现。您的代理询问所需的股票研究能力，检查可用提供商，然后通过一个MCP服务器或统一API调用所选工具。", "Replace scattered stock data API integrations with one agent-native routing layer.": "用单一的代理原生路由层替代分散的股票数据API集成。", "Let agents discover research tools at runtime instead of loading every schema into context.": "让代理在运行时发现研究工具，而无需将每个模式加载到上下文中。", "Use provider metadata, cost, latency, and reliability before execution.": "执行前考虑提供商元数据、成本、延迟和可靠性。", "Keep auditability for every ticker lookup, price check, mover scan, and news call.": "为每个股票查询、价格检查、涨跌幅扫描和新闻调用保持可审计性。", "Discover, inspect, and call stock research tools": "发现、检查和调用股票研究工具", "QVeris combines MCP server access with a capability routing network, so your AI stock research agent can find the right data source without a custom integration for every provider.": "QVeris将MCP服务器访问与能力路由网络相结合，让您的AI股票研究代理无需为每个提供商定制集成即可找到正确的数据源。", "Discover": "发现", "Search for a capability such as": "搜索能力，例如", "AI stock research agent": "AI 股票研究智能体", "capability discovery": "能力发现", "Inspect": "检查", "Review provider metadata, expected input, output shape, cost, latency, and success signals before your agent makes the call.": "在代理调用前审查提供商元数据、预期输入、输出形状、成本、延迟和成功信号。", "tool calling platform": "工具调用平台", "stock data APIs": "股票数据API", "Call": "调用", "Execute the chosen stock research capability from MCP, REST, Python SDK, or CLI with structured results your agent can reason over.": "从MCP、REST、Python SDK或CLI执行所选股票研究能力，返回结构化结果供代理推理。", "MCP server": "MCP服务器", "AI agents": "AI Agent", "Stock Research Capabilities": "股票研究能力", "One tool layer for stock research workflows": "股票研究工作流的统一工具层", "Build an AI stock research agent that can move from ticker lookup to price checks, company context, movers, and news without switching integration stacks.": "构建一个AI股票研究代理，无需切换集成栈即可从股票查询到价格检查、公司背景、涨跌幅和新闻。", "Market data icon": "市场数据图标", "Ticker and price data": "股票与价格数据", "Ticker lookup, stock prices, historical bars, exchange data, company profiles, and price snapshots.": "股票查询、股票价格、历史K线、交易所数据、公司简介和价格快照。", "market data MCP server": "市场数据MCP服务器", "stock market MCP server": "股票市场MCP服务器", "Market movers and signals icon": "市场涨跌幅与信号图标", "Movers and company context": "涨跌幅与公司背景", "Market movers, sector movement, company data, macro indicators, trending tickers, and event-driven research inputs.": "市场涨跌幅、行业动向、公司数据、宏观指标、热门股票和事件驱动的研究输入。", "market movers API": "市场涨跌幅API", "company data API": "公司数据API", "MCP news and crypto tools icon": "MCP新闻与加密货币工具图标", "News and signals": "新闻与信号", "Financial news, sentiment signals, macro context, analyst inputs, and live updates for stock research agents.": "金融新闻、情绪信号、宏观背景、分析师输入和股票研究代理的实时更新。", "financial news API": "金融新闻API", "stock signals": "股票信号", "Use Cases": "使用场景", "What AI stock research agents can build with QVeris": "AI股票研究代理能用QVeris构建什么", "Ticker research workflow": "股票研究流程", "Look up a company, retrieve prices, review recent movement, collect news context, and return a structured research summary.": "查询公司、获取价格、查看近期走势、收集新闻背景，并返回结构化研究摘要。", "Stock comparison agent": "股票比较代理", "Let an agent compare tickers, retrieve historical data, monitor market movers, and explain price changes with supporting data.": "让代理比较股票、获取历史数据、监控市场异动，并用支撑数据解释价格变化。", "Market mover monitor": "市场异动监控", "Track unusual movement, sector changes, volatility, and breaking financial news through discoverable data capabilities.": "通过可发现的数据能力追踪异常波动、板块变化、波动率和突发财经新闻。", "Research assistant for analysts": "分析师研究助手", "Give analysts an agent that can gather market snapshots, price action, company context, and macro inputs before a review.": "为分析师提供代理，能在评审前收集市场快照、价格行为、公司背景和宏观输入。", "Comparison": "对比", "QVeris vs direct stock data API integrations": "QVeris 与直接股票数据API集成对比", "A single stock data API can be useful for one endpoint. QVeris is built for AI stock research agents that need to discover and call many data capabilities over time.": "单个股票数据API对一个端点可能有用。QVeris专为需要随时间发现并调用多种数据能力的AI股票研究代理而构建。", "Need": "需求", "QVeris stock research tool layer": "QVeris股票研究工具层", "Single stock data API": "单个股票数据API", "Custom MCP server": "自定义MCP服务器", "Tool discovery": "工具发现", "Dynamic capability discovery before execution": "执行前动态能力发现", "Usually endpoint documentation only": "通常仅限端点文档", "Must be designed and maintained internally": "需内部设计和维护", "Provider coverage": "提供商覆盖范围", "Multiple providers and categories through one routing layer": "通过一个路由层覆盖多个提供商和类别", "Limited to that provider's dataset": "限于该提供商的数据集", "Limited to what your team builds": "限于团队构建的内容", "Agent integration": "代理集成", "Native MCP server plus REST API, Python SDK, and CLI": "原生MCP服务器加REST API、Python SDK和CLI", "Requires custom adapter code": "需要自定义适配器代码", "Works after ongoing server maintenance": "依赖持续服务器维护", "Stock research workflows": "股票研究工作流", "Tickers, prices, movers, news, company data, macro, and more": "股票代码、价格、异动、新闻、公司数据、宏观等", "Strong in one or two data categories": "在一两个数据类别上表现强劲", "Depends on internal roadmap": "依赖内部路线图", "Operations": "运维", "Centralized cost, usage, inspection, and audit trail": "集中管理成本、使用、监控和审计跟踪", "Separate billing and logs per provider API": "每个提供商API的独立计费和日志", "Your team owns observability and fallback logic": "您的团队拥有可观测性和回退逻辑", "AI stock research agent questions": "AI股票研究代理问题", "What is an AI stock research agent?": "什么是AI股票研究代理？", "An AI stock research agent is an agent workflow that uses market data, ticker lookup, company information, news, and signals to research stocks and produce structured answers.": "AI股票研究代理是一种代理工作流，利用市场数据、股票代码查询、公司信息、新闻和信号来研究股票并生成结构化答案。", "Can QVeris power an AI stock research agent?": "QVeris能否驱动AI股票研究代理？", "Yes. QVeris gives stock research agents access to discoverable tools through MCP, REST API, Python SDK, and CLI, including ticker lookup, prices, market movers, company context, and news.": "是的。QVeris通过MCP、REST API、Python SDK和CLI为股票研究代理提供可发现工具，包括股票代码查询、价格、市场动向、公司背景和新闻。", "Is QVeris an alternative to building stock data integrations?": "QVeris是构建股票数据集成的替代方案吗？", "Yes. Instead of creating and maintaining separate adapters for each stock data provider, QVeris gives agents one discovery and execution layer across many verified capabilities.": "是的。无需为每个股票数据提供商创建和维护单独的适配器，QVeris为代理提供一个跨多个已验证能力的发现和执行层。", "What tools does a stock research agent need?": "股票研究代理需要哪些工具？", "A useful stock research agent usually needs ticker lookup, price history, market movers, company profiles, financial news, macro context, and a way to inspect tool cost and reliability before execution.": "一个有用的股票研究代理通常需要股票代码查询、价格历史、市场动向、公司简介、财经新闻、宏观背景，以及在执行前检查工具成本和可靠性的方法。", "Does QVeris replace a stock market data API?": "QVeris会取代股票市场数据API吗？", "QVeris is not just a replacement for one provider. It is a capability routing layer that helps agents access stock research capabilities across providers through one interface, reducing the need to hardcode every API integration.": "QVeris不仅仅是某个提供商的替代品。它是一个能力路由层，帮助代理通过一个接口访问多个提供商的股票研究能力，减少硬编码每个API集成的需求。", "Start Building": "开始构建", "Give your stock research agent live tools": "为您的股票研究代理提供实时工具", "Start with one agent-ready entry point for ticker lookup, stock prices, market movers, company context, financial news, and provider-backed APIs.": "从一个代理就绪的入口点开始，支持股票代码查询、股票价格、市场动向、公司背景、财经新闻以及提供商支持的API。", "Explore Platform": "探索平台", "QVeris platform metrics": "QVeris平台指标", "verified tools and live data capabilities": "已验证的工具和实时数据能力", "1 API": "1个API", "MCP server, REST API, Python SDK, and CLI": "MCP服务器、REST API、Python SDK和CLI", "tool discovery and inspection before every call": "每次调用前的工具发现和检查", "Explore": "探索", "Tool Finder": "工具查找器", "Capability Map": "能力地图", "Provider Hub": "提供商中心", "Live Demo": "实时演示", "Use": "使用", "Agent Setup": "Agent 设置", "Skill Hub": "技能中心", "Developers": "开发者", "API Reference": "API 参考", "MCP Server": "MCP 服务器", "CLI Reference": "CLI 参考", "Company": "公司", "Help Center": "帮助中心", "Privacy": "隐私", "Ecosystem": "生态系统", "Security": "安全", "© 2026 QVeris AI, LLC. All rights reserved.": "© 2026 QVeris AI, LLC. 保留所有权利。", "Every capability, one call away.": "所有能力，一键调用。"}, "titles": {"en": "AI Stock Research Agent for Market Data | QVeris", "zh": "面向市场数据的AI股票研究代理 | QVeris"}, "descriptions": {"en": "Build an AI stock research agent that can look up tickers, prices, market movers, company data, financial news, and signals through QVeris tools faster.", "zh": "构建一个AI股票研究代理，通过QVeris工具更快地查找股票代码、价格、市场热点、公司数据、财经新闻和信号。"}};
+  const dictionary = content.dictionary || {};
+  const skip = new Set(["SCRIPT","STYLE","CODE","PRE","SVG","NOSCRIPT"]);
+  const attributes = ["title","alt","aria-label","placeholder"];
+  const textNodes = [];
+  const attributeNodes = [];
+  const original = {
+    title: document.title,
+    description: document.querySelector('meta[name="description"]')?.getAttribute("content") || "",
+    ogTitle: document.querySelector('meta[property="og:title"]')?.getAttribute("content") || "",
+    ogDescription: document.querySelector('meta[property="og:description"]')?.getAttribute("content") || "",
+    twitterTitle: document.querySelector('meta[name="twitter:title"]')?.getAttribute("content") || "",
+    twitterDescription: document.querySelector('meta[name="twitter:description"]')?.getAttribute("content") || ""
+  };
+
+  const normalize = value => (value || "").replace(/\s+/g, " ").trim();
+
+  function withSpacing(source, replacement) {
+    const lead = (source.match(/^\s*/) || [""])[0];
+    const trail = (source.match(/\s*$/) || [""])[0];
+    return lead + replacement + trail;
+  }
+
+  function translateValue(value, language) {
+    if (!value) return value;
+    if (language !== "zh") return value;
+    const key = normalize(value);
+    const next = dictionary[key];
+    return next ? withSpacing(value, next) : value;
+  }
+
+  function collectTextNodes(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (!parent || skip.has(parent.tagName)) continue;
+      if (!normalize(node.nodeValue || "")) continue;
+      textNodes.push({ node, english: node.nodeValue || "" });
+    }
+  }
+
+  function collectAttributeNodes(root) {
+    root.querySelectorAll("[title],[alt],[aria-label],[placeholder]").forEach(element => {
+      attributes.forEach(attribute => {
+        const value = element.getAttribute(attribute);
+        if (!value || !normalize(value)) return;
+        attributeNodes.push({ element, attribute, english: value });
+      });
+    });
+  }
+
+  function ensureCollected() {
+    if (document.body.dataset.qvI18nCollected === "1") return;
+    collectTextNodes(document.body);
+    collectAttributeNodes(document.body);
+    document.body.dataset.qvI18nCollected = "1";
+  }
+
+  function applyPanelLanguage(language) {
+    const panels = document.querySelectorAll("[data-language]");
+    if (!panels.length) return;
+    panels.forEach(panel => {
+      const active = panel.getAttribute("data-language") === language;
+      panel.hidden = !active;
+      panel.classList.toggle("active", active);
+    });
+  }
+
+  function applyLanguage(language, updateUrl = false) {
+    ensureCollected();
+
+    textNodes.forEach(item => {
+      item.node.nodeValue = language === "zh"
+        ? translateValue(item.english, "zh")
+        : item.english;
+    });
+
+    attributeNodes.forEach(item => {
+      const next = language === "zh"
+        ? translateValue(item.english, "zh")
+        : item.english;
+      item.element.setAttribute(item.attribute, next);
+    });
+
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    document.title = language === "zh"
+      ? (content.titles?.zh || original.title)
+      : (content.titles?.en || original.title);
+
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.setAttribute("content", language === "zh"
+        ? (content.descriptions?.zh || original.description)
+        : (content.descriptions?.en || original.description));
+    }
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute("content", language === "zh"
+        ? (content.titles?.zh || original.ogTitle || original.title)
+        : (content.titles?.en || original.ogTitle || original.title));
+    }
+
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) {
+      twitterTitle.setAttribute("content", language === "zh"
+        ? (content.titles?.zh || original.twitterTitle || original.title)
+        : (content.titles?.en || original.twitterTitle || original.title));
+    }
+
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute("content", language === "zh"
+        ? (content.descriptions?.zh || original.ogDescription || original.description)
+        : (content.descriptions?.en || original.ogDescription || original.description));
+    }
+
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescription) {
+      twitterDescription.setAttribute("content", language === "zh"
+        ? (content.descriptions?.zh || original.twitterDescription || original.description)
+        : (content.descriptions?.en || original.twitterDescription || original.description));
+    }
+
+    applyPanelLanguage(language);
+
+    document.querySelectorAll("[data-qv-language]").forEach(button => {
+      const active = button.dataset.qvLanguage === language;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    document.querySelectorAll("[data-lang-button]").forEach(button => {
+      const active = button.getAttribute("data-lang-button") === language;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    localStorage.setItem("qveris-language", language);
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set("lang", language);
+      history.replaceState(null, "", url);
+    }
+  }
+
+  const requested = new URLSearchParams(location.search).get("lang");
+  const saved = localStorage.getItem("qveris-language");
+  const initial = requested === "zh" || (!requested && saved === "zh") ? "zh" : "en";
+  window.qvApplyLanguage = applyLanguage;
+
+  applyLanguage(initial);
+
+  document.querySelectorAll("[data-qv-language], [data-lang-button]").forEach(button => {
+    const language = button.dataset.qvLanguage || button.getAttribute("data-lang-button");
+    if (!language) return;
+    button.addEventListener("click", () => applyLanguage(language, true));
+  });
+
+  document.documentElement.classList.remove("qv-language-loading");
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+<footer class="qv-global-footer">
+  <div class="qv-global-footer-inner">
+    <div class="qv-footer-top">
+      <div class="qv-footer-brand">
+        <a href="https://qveris.ai/" class="qv-footer-logo" aria-label="QVeris Home">
+          <img class="qv-footer-logo-mark" src="../logo-color.avif" alt="" />
+          <span>QVeris</span>
+        </a>
+        <p class="qv-footer-title" data-qv-i18n-en="Every capability, one call away." data-qv-i18n-zh="每一种能力，一次调用即达。">Every capability, one call away.</p>
+        <p class="qv-footer-subtitle" data-qv-i18n-en="The capability routing network for AI agents." data-qv-i18n-zh="面向 AI Agent 的能力路由网络。">The capability routing network for AI agents.</p>
+        <div class="qv-footer-cta-row">
+          <a href="https://qveris.ai/" class="qv-footer-primary"><span data-qv-i18n-en="Get Started" data-qv-i18n-zh="开始使用">Get Started</span></a>
+          <a href="https://qveris.ai/pricing" class="qv-footer-secondary"><span data-qv-i18n-en="Pricing" data-qv-i18n-zh="价格">Pricing</span></a>
+        </div>
+      </div>
+      <div class="qv-footer-links-grid">
+        <div class="qv-footer-col">
+          <h3 data-qv-i18n-en="EXPLORE" data-qv-i18n-zh="探索">EXPLORE</h3>
+          <a href="https://qveris.ai/search"><span data-qv-i18n-en="Tool Finder" data-qv-i18n-zh="工具发现">Tool Finder</span></a>
+          <a href="https://qveris.ai/capabilities/explore"><span data-qv-i18n-en="Capability Map" data-qv-i18n-zh="能力地图">Capability Map</span></a>
+          <a href="https://qveris.ai/providers"><span data-qv-i18n-en="Provider Hub" data-qv-i18n-zh="提供商中心">Provider Hub</span></a>
+          <a href="https://qveris.ai/playground"><span data-qv-i18n-en="Live Demo" data-qv-i18n-zh="在线演示">Live Demo</span></a>
+        </div>
+        <div class="qv-footer-col">
+          <h3 data-qv-i18n-en="USE" data-qv-i18n-zh="使用">USE</h3>
+          <a href="https://qveris.ai/qverisbot">QVerisBot</a>
+          <a href="https://qveris.ai/plugins"><span data-qv-i18n-en="Agent Setup" data-qv-i18n-zh="Agent 配置">Agent Setup</span></a>
+          <a href="https://qveris.ai/cli">CLI</a>
+          <a href="https://qveris.ai/skills"><span data-qv-i18n-en="Skill Hub" data-qv-i18n-zh="技能中心">Skill Hub</span></a>
+        </div>
+        <div class="qv-footer-col">
+          <h3 data-qv-i18n-en="DEVELOPERS" data-qv-i18n-zh="开发者">DEVELOPERS</h3>
+          <a href="https://qveris.ai/blog"><span data-qv-i18n-en="Blog" data-qv-i18n-zh="博客">Blog</span></a>
+          <a href="https://qveris.ai/docs/rest-api"><span data-qv-i18n-en="API Reference" data-qv-i18n-zh="API 参考">API Reference</span></a>
+          <a href="https://qveris.ai/docs/mcp-server">MCP Server</a>
+          <a href="https://qveris.ai/docs/python-sdk">Python SDK</a>
+          <a href="https://qveris.ai/docs/cli"><span data-qv-i18n-en="CLI Reference" data-qv-i18n-zh="CLI 参考">CLI Reference</span></a>
+        </div>
+        <div class="qv-footer-col">
+          <h3 data-qv-i18n-en="ECOSYSTEM" data-qv-i18n-zh="生态">ECOSYSTEM</h3>
+          <a href="https://qveris.ai/ecosystem"><span data-qv-i18n-en="Overview" data-qv-i18n-zh="概览">Overview</span></a>
+          <a href="https://github.com/QVerisAI/QVerisAI"><span data-qv-i18n-en="QVeris on GitHub" data-qv-i18n-zh="QVeris GitHub">QVeris on GitHub</span></a>
+          <a href="https://www.npmjs.com/org/qverisai"><span data-qv-i18n-en="QVeris on npm" data-qv-i18n-zh="QVeris npm">QVeris on npm</span></a>
+          <a href="https://clawhub.ai/skills?q=qveris&sort=installs"><span data-qv-i18n-en="QVeris on ClawHub" data-qv-i18n-zh="QVeris ClawHub">QVeris on ClawHub</span></a>
+          <a href="https://qveris.ai/guides/"><span data-qv-i18n-en="Agent Guide" data-qv-i18n-zh="Agent 指南">Agent Guide</span></a>
+        </div>
+        <div class="qv-footer-col">
+          <h3 data-qv-i18n-en="COMPANY" data-qv-i18n-zh="公司">COMPANY</h3>
+          <a href="https://qveris.ai/pricing"><span data-qv-i18n-en="Pricing" data-qv-i18n-zh="价格">Pricing</span></a>
+          <a href="https://qveris.ai/whats-new"><span data-qv-i18n-en="What's New" data-qv-i18n-zh="最新动态">What's New</span></a>
+          <a href="https://qveris.ai/help"><span data-qv-i18n-en="Help Center" data-qv-i18n-zh="帮助中心">Help Center</span></a>
+          <a href="https://qveris.ai/ecosystem"><span data-qv-i18n-en="Ecosystem" data-qv-i18n-zh="生态">Ecosystem</span></a>
+          <a href="https://qveris.ai/security"><span data-qv-i18n-en="Security" data-qv-i18n-zh="安全">Security</span></a>
+          <a href="https://qveris.ai/terms"><span data-qv-i18n-en="Terms" data-qv-i18n-zh="条款">Terms</span></a>
+          <a href="https://qveris.ai/privacy"><span data-qv-i18n-en="Privacy" data-qv-i18n-zh="隐私">Privacy</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="qv-footer-bottom">
+      <div class="qv-footer-bottom-left">
+        <span data-qv-i18n-en="© 2026 QVeris AI, LLC. All rights reserved." data-qv-i18n-zh="© 2026 QVeris AI, LLC. 保留所有权利。">&copy; 2026 QVeris AI, LLC. All rights reserved.</span>
+        <a href="https://qveris.ai/terms"><span data-qv-i18n-en="Terms" data-qv-i18n-zh="条款">Terms</span></a>
+        <a href="https://qveris.ai/privacy"><span data-qv-i18n-en="Privacy" data-qv-i18n-zh="隐私">Privacy</span></a>
+      </div>
+      <div class="qv-footer-bottom-right">
+        <a href="https://x.com/Qveris_AI">X / Twitter</a>
+        <a href="https://www.linkedin.com/company/qveris-ai/">LinkedIn</a>
+        <a href="https://github.com/QVerisAI/QVerisAI">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <script id="qv-global-language-sync">
+  (function () {
+    function setLanguage(language) {
+      if (typeof window.qvApplyLanguage === "function") {
+        window.qvApplyLanguage(language, true);
+        return;
+      }
+      localStorage.setItem("qveris-language", language);
+      var url = new URL(location.href);
+      url.searchParams.set("lang", language);
+      history.replaceState(null, "", url);
+      applyChromeLanguage(language);
+    }
+
+    function syncLanguageToggle(language) {
+      var toggle = document.querySelector(".qv-lang-toggle");
+      if (!toggle) return;
+      var label = toggle.querySelector(".qv-lang-label");
+      var isZh = language === "zh";
+      if (label) {
+        label.textContent = isZh ? "中文" : "EN";
+      }
+      toggle.setAttribute("aria-label", isZh ? "切换到英文" : "Switch to Chinese");
+    }
+
+    function applyChromeLanguage(language) {
+      document.querySelectorAll("[data-qv-i18n-en][data-qv-i18n-zh]").forEach(function (node) {
+        node.textContent = language === "zh"
+          ? node.getAttribute("data-qv-i18n-zh")
+          : node.getAttribute("data-qv-i18n-en");
+      });
+      document.documentElement.setAttribute("data-qv-current-lang", language);
+      syncLanguageToggle(language);
+    }
+
+    function getCurrentLanguage() {
+      const requested = new URLSearchParams(location.search).get("lang");
+      if (requested === "zh" || requested === "en") return requested;
+      const saved = localStorage.getItem("qveris-language");
+      return saved === "zh" ? "zh" : "en";
+    }
+
+    applyChromeLanguage(getCurrentLanguage());
+
+    var toggle = document.querySelector(".qv-lang-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var current = getCurrentLanguage();
+        var next = current === "zh" ? "en" : "zh";
+        setLanguage(next);
+        setTimeout(function () {
+          applyChromeLanguage(getCurrentLanguage());
+        }, 0);
+      });
+    }
+
+    document.querySelectorAll("[data-lang-button]").forEach(function (button) {
+      var language = button.getAttribute("data-lang-button");
+      if (!language) return;
+      button.addEventListener("click", function () {
+        setLanguage(language);
+        setTimeout(function () {
+          applyChromeLanguage(getCurrentLanguage());
+        }, 0);
+      });
+    });
+
+    window.addEventListener("storage", function () {
+      applyChromeLanguage(getCurrentLanguage());
+    });
+  })();
+  </script>
+</footer>
+</body>
+</html>
